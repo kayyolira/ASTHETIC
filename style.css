@@ -1,0 +1,664 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+}
+
+/* ============================= */
+/* HERO / PORTAL */
+/* ============================= */
+.rodape{
+      text-align: center;
+  padding: 200px 0; /* deixa mais compacto */
+  margin-top: 30px; /* ajusta distância do conteúdo */
+  color: #fff;
+  font-family: 'Noto Serif Display', serif;
+  font-size: 20px;
+ 
+
+}
+.archivo-black-regular {
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.section-portal {
+    position: relative;
+    height: 60vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Vídeo de fundo */
+.bg-video {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.bg-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(2px);
+    transform: scale(1.05);
+}
+
+/* Canvas das partículas */
+#particles {
+    position: absolute;
+    inset: 0;
+    z-index: 0; /* acima do vídeo, abaixo do conteúdo */
+    pointer-events: none;
+}
+
+/* Overlay degradê escuro */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 80%);
+    z-index: 0;
+}
+
+/* Conteúdo */
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #888;
+    font-weight: 300;
+    font-family: 'Montserrat', sans-serif;
+  font-weight: 570; /* normal */
+    
+}
+
+.main-title {
+    font-size: 55px;
+    color: #ffffff;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    
+}
+
+/* ============================= */
+/* TEXTO "ARRASTE PARA BAIXO" E ÍCONE ✓ */
+/* ============================= */
+.scroll-down {
+    margin-top: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    animation: floatText 2s ease-in-out infinite alternate, glow 1.5s ease-in-out infinite alternate;
+}
+
+.scroll-down .check {
+    margin-right: 5px;
+    color: #fff;
+    font-weight: bold;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #fff,
+        0 0 15px #fff,
+        0 0 20px #4e7a4e,
+        0 0 30px #4e7a4e;
+    animation: floatIcon 2s ease-in-out infinite alternate, glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+}
+
+@keyframes floatIcon {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+@keyframes glow {
+    0%   { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #4e7a4e, 0 0 30px #4e7a4e; }
+    50%  { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff, 0 0 40px #4e7a4e, 0 0 60px #4e7a4e; }
+    100% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #4e7a4e, 0 0 30px #4e7a4e; }
+}
+
+/* ============================= */
+/* CARD MODERNO */
+/* ============================= */
+.card-wrapper {
+  padding: 25px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #0f1117, #0f1117);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.9),
+    inset 0 0 60px rgba(0, 255, 150, 0.04);
+    position: sticky;
+  top: 120px;
+  max-width: 530px;
+  width: 100%;
+  border-radius: 50px;
+}
+
+/* Card principal */
+.card {
+  width: 480px;
+  padding: 45px 30px;
+  border-radius: 50px;
+  background: linear-gradient(180deg, 
+#060e12, #223026);
+  text-align: center;
+  position: relative;
+   margin: 0 auto;
+   
+}
+
+
+
+.whatsapp-badge img {
+  width: 46px;
+  filter: brightness(0) invert(1);
+}
+
+/* Título */
+.card h1 {
+  color: #dfffee;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(
+    270deg,
+    #ffffff,
+    #20c779,
+    #ffffff
+  );
+  background-size: 600% 600%;
+  animation: gradientMove 24s ease infinite;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* Texto */
+.card p {
+  color: #747574;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+
+/* Botão */
+.card button {
+  background: linear-gradient(180deg, #2aff9a, #0d5a38);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 999px;
+  color: #022012;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 25px rgba(42, 255, 154, 0.4);
+  transition: all 0.3s ease;
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 35px rgba(0, 238, 79, 0.7);
+      background: linear-gradient(180deg, #ffffff, #2aff9a); /* cor invertida */
+ 
+}
+
+.zap {
+  position: relative; /* ou absolute / fixed */
+  z-index: 9999;      /* quanto maior, mais à frente */
+}
+
+.zap-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -25px;
+
+  background: radial-gradient(
+    circle,
+    rgba(42, 255, 154, 0.6) 0%,
+    rgba(42, 255, 154, 0.35) 35%,
+    transparent 65%
+  );
+
+  filter: blur(20px);
+  opacity: 0.7;
+  z-index: 3; /* 🔥 ACIMA DA IMAGEM */
+  pointer-events: none;
+
+  animation: frontGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes frontGlow {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+}
+.card-wrapper2 {
+  padding: 25px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #0f1117, #0f1117);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.9),
+    inset 0 0 60px rgba(0, 255, 150, 0.04);
+    position: sticky;
+  top: 120px;
+  max-width: 530px;
+  width: 100%;
+  border-radius: 50px;
+}
+
+/* Card principal */
+.card2 {
+  width: 480px;
+  height: 580px;
+  padding: 45px 30px;
+  border-radius: 50px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+
+  background-image: url("Card 2.PNG");
+  background-size: cover;       /* preenche sem distorcer */
+  background-position: center;  /* centraliza a imagem */
+  background-repeat: no-repeat; /* não repete */
+}
+
+.card2 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Título */
+.card2 h1 {
+  color: #dfffee;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  margin-top: 240px;
+  font-family: 'Inter', sans-serif;
+    background: linear-gradient(
+    270deg,
+    #ffffff,
+    #916f59,
+    #ffffff
+  );
+  background-size: 600% 600%;
+  animation: gradientMove 24s ease infinite;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* Texto */
+.card2 p {
+  color: #747574;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+
+/* Botão */
+.card2 button {
+  background: linear-gradient(180deg, #ecbc9c, #603300);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 999px;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 25px rgba(79, 47, 0, 0.977);
+  transition: all 0.3s ease;
+   
+}
+
+.card2 button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 35px rgb(177, 106, 0);
+    background: linear-gradient(180deg, #ffffff, #d1824e);
+}
+.stack {
+  padding: 200px 0;
+}
+.stack-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 🔥 CENTRALIZA */
+  gap: 120px;
+}
+
+/* RESPONSIVO */
+.card-wrapper3 {
+  padding: 25px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #0f1117, #0f1117);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.9),
+    inset 0 0 60px rgba(0, 255, 150, 0.04);
+    position: sticky;
+  top: 120px;
+  max-width: 530px;
+  width: 100%;
+  border-radius: 50px;
+}
+
+/* Card principal */
+.card3 {
+  width: 480px;
+  height: 580px;
+  padding: 45px 30px;
+  border-radius: 50px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+
+  background-image: url("Card3.png");
+  background-size: cover;       /* preenche sem distorcer */
+  background-position: center;  /* centraliza a imagem */
+  background-repeat: no-repeat; /* não repete */
+}
+
+.card3 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Título */
+.card3 h1 {
+  color: #dfffee;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  margin-top: 240px;
+  font-family: 'Inter', sans-serif;
+    background: linear-gradient(
+    270deg,
+    #ffffff,
+    #b124f2,
+    #ffffff
+  );
+  background-size: 600% 600%;
+  animation: gradientMove 24s ease infinite;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* Texto */
+.card3 p {
+  color: #747574;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 35px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+
+/* Botão */
+.card3 button {
+  background: linear-gradient(180deg, #e9baff, #b124f2);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 999px;
+  color: #022012;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 25px rgb(198, 13, 230);
+  transition: all 0.3s ease;
+}
+
+.card3 button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 35px rgba(255, 0, 238, 0.7);
+    background: linear-gradient(180deg, #ffffff, #cd60ff);
+}
+.stack {
+  padding: 200px 0;
+}
+.stack-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 🔥 CENTRALIZA */
+  gap: 120px;
+}
+/* RESPONSIVO */
+.card-wrapper4 {
+  padding: 25px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #0f1117, #0f1117);
+  box-shadow:
+    0 0 80px rgba(0, 0, 0, 0.9),
+    inset 0 0 60px rgba(0, 255, 150, 0.04);
+    position: sticky;
+  top: 120px;
+  max-width: 530px;
+  width: 100%;
+  border-radius: 50px;
+}
+
+/* Card principal */
+.card4 {
+  width: 480px;
+  height: 580px;
+  padding: 45px 30px;
+  border-radius: 50px;
+  position: relative;
+  margin: 0 auto;
+  text-align: center;
+
+  background-image: url("Card4.png");
+  background-size: cover;       /* preenche sem distorcer */
+  background-position: center;  /* centraliza a imagem */
+  background-repeat: no-repeat; /* não repete */
+}
+
+.card4 img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Título */
+.card4 h1 {
+  color: #dfffee;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 2px;
+  margin-top: 240px;
+  font-family: 'Inter', sans-serif;
+    background: linear-gradient(
+    270deg,
+    #ffffff,
+    #45686f,
+    #ffffff
+  );
+  background-size: 600% 600%;
+  animation: gradientMove 24s ease infinite;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* Texto */
+.card4 p {
+  color: #747574;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+
+/* Botão */
+.card4 button {
+  background: linear-gradient(180deg, #89e9fa, #0f8094);
+  border: none;
+  padding: 14px 38px;
+  border-radius: 999px;
+  color: #022012;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 0 25px rgba(42, 202, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.card4 button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 35px rgba(42, 244, 255, 0.7);
+    background: linear-gradient(180deg, #ffffff, #89e9fa);
+}
+.stack {
+  padding: 200px 0;
+}
+.stack-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* 🔥 CENTRALIZA */
+  gap: 120px;
+}
+/* RESPONSIVO */
+/* --- ADICIONE OU SUBSTITUA ESTAS PARTES NO SEU STYLE.CSS --- */
+
+/* Ajuste na seção stack para mobile */
+.stack {
+    padding: 100px 20px; /* Reduzi o padding lateral para o card não colar na borda */
+}
+
+.stack-inner {
+    width: 100%;
+    gap: 50px; /* Menor espaço entre os cards no scroll mobile */
+}
+
+/* Regra geral para todos os wrappers de card */
+.card-wrapper, .card-wrapper2, .card-wrapper3, .card-wrapper4 {
+    position: sticky;
+    top: 50px; /* Menos recuo do topo para ganhar espaço visual */
+    max-width: 530px;
+    width: 100%;
+    padding: 15px; /* Padding reduzido para telas menores */
+    margin: 0 auto;
+}
+
+/* Regra geral para o conteúdo interno dos cards */
+.card, .card2, .card3, .card4 {
+    width: 100% !important; /* Força a largura a ser fluida */
+    max-width: 480px;
+    height: auto !important; /* Permite que o card cresça conforme o texto */
+    min-height: 500px; /* Mantém uma altura mínima estética */
+    padding: 40px 20px;
+    margin: 0 auto;
+}
+
+/* Ajuste específico para os títulos dos cards com imagem de fundo */
+.card2 h1, .card3 h1, .card4 h1 {
+    margin-top: 180px; /* Reduzi o recuo do topo para o texto caber melhor */
+}
+
+/* --- MEDIA QUERIES PARA CELULAR --- */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 38px; /* Título principal menor no celular */
+    }
+
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .section-portal {
+        height: 50vh; /* Reduz a altura da hero no mobile */
+    }
+
+    .card h1, .card2 h1, .card3 h1, .card4 h1 {
+        font-size: 22px; /* Títulos dos cards menores */
+    }
+
+    .card p, .card2 p, .card3 p, .card4 p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .rodape {
+        padding: 100px 0;
+    }
+    
+    .zap {
+        height: 150px; /* Ícone do WhatsApp menor no mobile */
+    }
+}
